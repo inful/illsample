@@ -4,7 +4,7 @@ All notable changes to `illsample` are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 the project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.8.0] - 2026-12-16
 
 ### Added
 - **A second image, for running a task inside it.** The published
@@ -411,7 +411,8 @@ the project adheres to [Semantic Versioning](https://semver.org/).
 - 100% statement coverage on the top-level package; 77% / 91% / 80%
   on the internal packages (parser / verify / writer).
 
-[Unreleased]: https://github.com/inful/illsample/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/inful/illsample/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/inful/illsample/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/inful/illsample/compare/v0.6.6...v0.7.0
 [0.6.6]: https://github.com/inful/illsample/compare/v0.6.5...v0.6.6
 [0.6.5]: https://github.com/inful/illsample/compare/v0.6.4...v0.6.5
