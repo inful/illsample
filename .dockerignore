@@ -1,0 +1,6 @@
+# The image holds the binary and nothing else. Keep the rest of the
+# repository — .git, testdata, sources — out of the build context.
+*
+!Dockerfile
+!linux
+!LICENSE

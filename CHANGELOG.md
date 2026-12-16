@@ -4,6 +4,17 @@ All notable changes to `illsample` are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- A container image for the CLI, published to `ghcr.io/inful/illsample`
+  with every release (linux/amd64 and linux/arm64, tagged with the
+  exact version, the major.minor version, and `latest`). The image
+  carries the same static binary as the release archives on
+  distroless/static, so it runs as uid 65532 with no shell and no
+  libc. `docker run --rm -v "$PWD:/work" ghcr.io/inful/illsample
+  validate /work/SampleSheet.csv`.
+
 ## [0.6.6] - 2026-11-18
 
 ### Added

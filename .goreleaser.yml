@@ -53,6 +53,42 @@ archives:
       - README.md
       - CHANGELOG.md
 
+# ---------------------------------------------------------------------------
+# Docker images: dockers_v2 + buildx + the single-stage Dockerfile.
+# GoReleaser lays the per-platform binary down as linux/<arch>/illsample
+# in the build context; the Dockerfile copies it onto distroless/static.
+# Tags: exact version, major.minor, and `latest`.
+#
+# The image is a CLI, not a service: no ports, no config, no volumes
+# beyond the sample sheet you point it at.
+# ---------------------------------------------------------------------------
+dockers_v2:
+  - id: illsample
+    dockerfile: Dockerfile
+    images:
+      - ghcr.io/inful/illsample
+    tags:
+      - "{{ .Version }}"
+      - "v{{ .Major }}.{{ .Minor }}"
+      - latest
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels:
+      org.opencontainers.image.title: illsample
+      org.opencontainers.image.description: >-
+        Parse, validate, and convert Illumina sample sheets.
+      org.opencontainers.image.url: https://github.com/inful/illsample
+      org.opencontainers.image.source: https://github.com/inful/illsample
+      org.opencontainers.image.documentation: https://github.com/inful/illsample/blob/main/README.md
+      org.opencontainers.image.licenses: GPL-3.0-or-later
+    # The GPL requires the license text to travel with the work, so it
+    # goes into the image next to the binary. The build context only
+    # holds the Dockerfile and the per-platform binary, so the license
+    # has to be listed here to be part of it.
+    extra_files:
+      - LICENSE
+
 checksum:
   name_template: '{{ .ProjectName }}_{{ .Version }}_SHA256SUMS'
   algorithm: sha256
@@ -91,6 +127,13 @@ release:
     ### Download
 
     Grab the binary for your platform from the assets below.
+
+    ### Docker
+
+    ```sh
+    docker pull ghcr.io/inful/illsample:{{ .Version }}
+    docker run --rm -v "$PWD:/work" ghcr.io/inful/illsample:{{ .Version }} validate /work/SampleSheet.csv
+    ```
   extra_files:
     - glob: 'LICENSE*'
     - glob: 'README*'
