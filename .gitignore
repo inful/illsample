@@ -4,6 +4,9 @@
 /bin/
 /dist/
 
+# GoReleaser's Docker build context layout (see the CI docker job)
+/linux/
+
 # Test artifacts
 *.out
 *.test

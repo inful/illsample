@@ -31,6 +31,7 @@ dialects.
   `Severity` (error or warning) and a `Location` (sheet / section / row / column).
   Use `VerifyOptions` to suppress warnings or promote them to errors.
 - **CLI** with `validate`, `new`, `convert`, and `info` subcommands for shell pipelines.
+- **Container image** (`ghcr.io/inful/illsample`) for running the CLI in CI.
 - **Zero external dependencies.** Pure standard library.
 - **Fuzzed.** The parser and the writer are exercised by `go test -fuzz`
   to guard against panics on malformed input and against a write that
@@ -66,6 +67,20 @@ at <https://github.com/inful/illsample/releases/latest>.
 
 Verify the SHA-256 sum against the `*_SHA256SUMS` file in the same
 release.
+
+### Docker
+
+The container image wraps the same binary. It is a CLI, not a service:
+mount the directory the sheet lives in and point the tool at the file.
+
+```bash
+docker pull ghcr.io/inful/illsample:latest
+docker run --rm -v "$PWD:/work" ghcr.io/inful/illsample:latest validate /work/SampleSheet.csv
+```
+
+Images are published for `linux/amd64` and `linux/arm64` with every
+release, tagged with the exact version, the major.minor version, and
+`latest`.
 
 ## Quick start
 

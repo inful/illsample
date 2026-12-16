@@ -28,7 +28,11 @@ jobs:
       - name: Run GoReleaser (snapshot)
         uses: goreleaser/goreleaser-action@v6
         with:
-          version: latest
-          args: release --clean --snapshot
+          version: '2.x'
+          # --skip=docker: the snapshot builds the binary archives for
+          # reviewers, not the container image. Building a multi-arch
+          # image here would need qemu and buildx on every pull
+          # request; ci.yml builds the image instead, for one platform.
+          args: release --clean --snapshot --skip=docker
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
