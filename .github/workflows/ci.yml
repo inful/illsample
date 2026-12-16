@@ -144,3 +144,39 @@ jobs:
       # The image has to actually run, not just build.
       - name: Run the image
         run: docker run --rm ghcr.io/inful/illsample:ci version
+
+  docker-task-image:
+    name: Docker task image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: false
+
+      - name: Build the binary into the GoReleaser layout
+        run: |
+          mkdir -p linux/amd64
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+            go build -trimpath -o linux/amd64/illsample ./cmd/illsample
+
+      - name: Build the task image
+        run: docker build -f Dockerfile.task --build-arg TARGETARCH=amd64 -t illsample:task .
+
+      # A workflow engine runs a task as
+      #   docker run <image> /bin/bash -ue <task>/.command.sh
+      # so the image needs a shell, and no ENTRYPOINT to swallow the
+      # command. The CLI image is distroless with the binary as its
+      # ENTRYPOINT, which is why there is a second image — and why
+      # nothing else in this repo would notice if that one were wrong.
+      - name: Run a task inside it, the way an engine does
+        run: |
+          cat > /tmp/task.sh <<'EOF'
+          set -euo pipefail
+          echo "the task ran"
+          illsample version
+          EOF
+          docker run --rm -v /tmp:/tmp illsample:task /bin/bash -ue /tmp/task.sh

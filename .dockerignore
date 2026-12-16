@@ -2,5 +2,6 @@
 # repository — .git, testdata, sources — out of the build context.
 *
 !Dockerfile
+!Dockerfile.task
 !linux
 !LICENSE

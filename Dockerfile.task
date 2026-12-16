@@ -1,0 +1,34 @@
+# syntax=docker/dockerfile:1.7
+#
+# Task image for illsample — the variant a workflow engine can run.
+#
+# The published CLI image (Dockerfile) is distroless: no shell, no
+# package manager, an ENTRYPOINT of the binary itself. That is right for
+# a human running `docker run ... validate sheet.csv`, and wrong for a
+# workflow engine: Nextflow runs a task as
+#
+#   docker run <image> /bin/bash -ue <task>/.command.sh
+#
+# so the image needs a shell, and an ENTRYPOINT would swallow the
+# command and pass it to the binary as arguments. Hence this second
+# image: the same static binary, an alpine base with bash, and no
+# ENTRYPOINT.
+#
+# It runs as root on purpose. A task writes into the work directory
+# Nextflow mounts, and that directory belongs to the user who started
+# the run — a non-root uid inside the container cannot write to it.
+#
+# The CLI image stays the one humans pull; this one exists for the
+# engines (Nextflow modules) that need to run a task inside it.
+FROM alpine:3.20
+
+# Nextflow's default shell is /bin/bash -ue, and alpine ships only
+# busybox's sh.
+RUN apk add --no-cache bash
+
+ARG TARGETARCH
+COPY linux/${TARGETARCH}/illsample /usr/local/bin/illsample
+
+# No ENTRYPOINT and no CMD: the engine supplies the command. A human
+# who pulls this image runs the binary by path:
+#   docker run --rm ghcr.io/inful/illsample:0.8.0-task /usr/local/bin/illsample version
