@@ -89,6 +89,35 @@ dockers_v2:
     extra_files:
       - LICENSE
 
+  # The task image: the same binary, but on alpine with bash and no
+  # ENTRYPOINT, so a workflow engine can run a task inside it. The CLI
+  # image above is distroless with the binary as its ENTRYPOINT, which
+  # is right for a human and wrong for an engine — Nextflow runs a task
+  # as `docker run <image> /bin/bash -ue <task>/.command.sh`, and the
+  # ENTRYPOINT would swallow that command.
+  - id: illsample-task
+    dockerfile: Dockerfile.task
+    images:
+      - ghcr.io/inful/illsample
+    tags:
+      - "{{ .Version }}-task"
+      - "v{{ .Major }}.{{ .Minor }}-task"
+      - latest-task
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels:
+      org.opencontainers.image.title: illsample (task)
+      org.opencontainers.image.description: >-
+        The illsample binary on alpine with bash, for running a task
+        inside a workflow engine.
+      org.opencontainers.image.url: https://github.com/inful/illsample
+      org.opencontainers.image.source: https://github.com/inful/illsample
+      org.opencontainers.image.documentation: https://github.com/inful/illsample/blob/main/README.md
+      org.opencontainers.image.licenses: GPL-3.0-or-later
+    extra_files:
+      - LICENSE
+
 checksum:
   name_template: '{{ .ProjectName }}_{{ .Version }}_SHA256SUMS'
   algorithm: sha256

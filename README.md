@@ -82,6 +82,29 @@ Images are published for `linux/amd64` and `linux/arm64` with every
 release, tagged with the exact version, the major.minor version, and
 `latest`.
 
+### Docker, for a workflow engine
+
+The image above is distroless — no shell, no package manager, the
+binary as its `ENTRYPOINT`. That is right for a human, and wrong for a
+workflow engine: Nextflow runs a task as
+
+```bash
+docker run <image> /bin/bash -ue <task>/.command.sh
+```
+
+so the image needs a shell, and an `ENTRYPOINT` swallows that command
+and hands it to the binary as arguments. The `-task` variant is the
+same static binary on alpine with bash and no `ENTRYPOINT`:
+
+```bash
+docker pull ghcr.io/inful/illsample:latest-task
+docker run --rm ghcr.io/inful/illsample:latest-task /usr/local/bin/illsample version
+```
+
+It runs as root on purpose — a task writes into the work directory the
+engine mounts, and that directory belongs to the user who started the
+run.
+
 ## Quick start
 
 ### Library

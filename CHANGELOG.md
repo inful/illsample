@@ -4,6 +4,22 @@ All notable changes to `illsample` are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **A second image, for running a task inside it.** The published
+  image is distroless with the binary as its `ENTRYPOINT` — right for
+  a human running `docker run … validate sheet.csv`, wrong for a
+  workflow engine: Nextflow runs a task as
+  `docker run <image> /bin/bash -ue <task>/.command.sh`, so the image
+  needs a shell, and an `ENTRYPOINT` swallows that command and passes
+  it to the binary as arguments. The `-task` variant is the same
+  static binary on alpine with bash and no `ENTRYPOINT`, published as
+  `ghcr.io/inful/illsample:<version>-task` (plus
+  `v<major>.<minor>-task` and `latest-task`). It runs as root on
+  purpose: a task writes into the work directory the engine mounts,
+  which belongs to the user who started the run.
+
 ## [0.7.0] - 2026-12-16
 
 ### Added
