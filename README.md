@@ -42,7 +42,7 @@ dialects.
 ### From source
 
 ```bash
-go install github.com/inful/illsample/cmd/illsample@v0.7.0
+go install github.com/inful/illsample/cmd/illsample@v0.8.0
 ```
 
 ### From a release
@@ -55,9 +55,9 @@ Windows). Grab the archive for your platform, extract it, and put the
 binary on your `PATH`.
 
 ```bash
-# Example: Linux amd64, release v0.7.0
+# Example: Linux amd64, release v0.8.0
 curl -L -o illsample.tar.gz \
-  https://github.com/inful/illsample/releases/download/v0.7.0/illsample_0.7.0_linux_amd64.tar.gz
+  https://github.com/inful/illsample/releases/download/v0.8.0/illsample_0.8.0_linux_amd64.tar.gz
 tar -xzf illsample.tar.gz
 sudo mv illsample /usr/local/bin/
 ```
